@@ -1,5 +1,7 @@
 ﻿using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
+using CodiceFiscale.Services.Database;
+using CodiceFiscale.Services.CodiceFiscale;
 
 namespace CodiceFiscale
 {
@@ -10,10 +12,8 @@ namespace CodiceFiscale
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
-                .UseMauiCommunityToolkit(options =>
-                {
-                    options.SetShouldEnableSnackbarOnWindows(true);
-                })
+                .UseMauiCommunityToolkit()
+                .RegisterAppServices()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -25,6 +25,13 @@ namespace CodiceFiscale
 #endif
 
             return builder.Build();
+        }
+
+        public static MauiAppBuilder RegisterAppServices(this MauiAppBuilder mauiAppBuilder)
+        {
+            mauiAppBuilder.Services.AddSingleton<ICodiceFiscaleService, CodiceFiscaleService>();
+            mauiAppBuilder.Services.AddSingleton<IDatabaseService, DatabaseService>();
+            return mauiAppBuilder;
         }
     }
 }

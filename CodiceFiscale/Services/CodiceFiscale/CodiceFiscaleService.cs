@@ -1,13 +1,22 @@
 ﻿using System.Text;
 using System.Text.RegularExpressions;
 
-namespace CodiceFiscale.Services
+namespace CodiceFiscale.Services.CodiceFiscale
 {
-    public static class CodiceFiscaleService
+    public partial class CodiceFiscaleService : ICodiceFiscaleService
     {
-        public static string Calcola(string nome, string cognome, DateTime data, bool isMaschio, string codiceComune)
+        [GeneratedRegex(@"[^A-Z]")]
+        private static partial Regex Testo();
+
+        [GeneratedRegex(@"[AEIOU]")]
+        private static partial Regex Consonanti();
+
+        [GeneratedRegex(@"[^AEIOU]")]
+        private static partial Regex Vocali();
+
+        public string Calcola(string nome, string cognome, DateTime data, bool isMaschio, string codiceComune)
         {
-            StringBuilder cf = new StringBuilder();
+            StringBuilder cf = new();
 
             // 1. COGNOME
             cf.Append(EstraiLettere(cognome, false));
@@ -35,28 +44,24 @@ namespace CodiceFiscale.Services
 
             return cf.ToString().ToUpper();
         }
-
+        
         private static string EstraiLettere(string testo, bool isNome)
         {
-            testo = Regex.Replace(testo.ToUpper(), @"[^A-Z]", "");
-            var consonanti = Regex.Replace(testo, @"[AEIOU]", "");
-            var vocali = Regex.Replace(testo, @"[^AEIOU]", "");
-
-            string risultato = "";
+            testo = Testo().Replace(testo.ToUpper(), "");
+            var consonanti = Consonanti().Replace(testo, "");
+            var vocali = Vocali().Replace(testo, "");
 
             if (isNome && consonanti.Length >= 4)
             {
                 // Regola speciale per il nome: se ha >= 4 consonanti, si prendono 1^, 3^ e 4^
-                risultato = $"{consonanti[0]}{consonanti[2]}{consonanti[3]}";
+                return $"{consonanti[0]}{consonanti[2]}{consonanti[3]}";
             }
             else
             {
                 // Altrimenti: consonanti + vocali + X
                 string unione = consonanti + vocali + "XXX";
-                risultato = unione.Substring(0, 3);
+                return unione[..3];
             }
-
-            return risultato;
         }
 
         private static char CalcolaCheckDigit(string cfParziale)
