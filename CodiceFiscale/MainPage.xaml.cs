@@ -1,5 +1,5 @@
-﻿using CodiceFiscale.Models;
-using CodiceFiscale.ViewModels;
+﻿using CodiceFiscale.ViewModels;
+using CommunityToolkit.Maui.Core.Platform;
 
 namespace CodiceFiscale
 {
@@ -9,6 +9,18 @@ namespace CodiceFiscale
         public MainPage()
         {
             InitializeComponent();
+
+            if (BindingContext is MainViewModel vm)
+            {
+                vm.SelezionaComuneEvent += Vm_SelezionaComuneEvent;
+            }
+        }
+
+        private async void Vm_SelezionaComuneEvent()
+        {
+            #if ANDROID
+            await comune.HideKeyboardAsync();
+            #endif
         }
 
         private async void OnComuneEntryUnfocused(object? sender, FocusEventArgs e)

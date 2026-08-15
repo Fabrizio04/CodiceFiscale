@@ -10,6 +10,13 @@ namespace CodiceFiscale.ViewModels
     {
         private readonly IDatabaseService _dbService;
         private readonly ICodiceFiscaleService _codiceFiscaleService;
+        public delegate void NotifySelezionaComune();
+        public event NotifySelezionaComune? SelezionaComuneEvent;
+
+        protected virtual void OnSelezionaComuneCompleted()
+        {
+            SelezionaComuneEvent?.Invoke();
+        }
 
         public MainViewModel()
         {
@@ -119,6 +126,8 @@ namespace CodiceFiscale.ViewModels
                 IsSuggerimentiVisible = false;
 
                 _isSelecting = false; // Lo resettiamo subito dopo
+
+                OnSelezionaComuneCompleted();
             }
         }
 

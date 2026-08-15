@@ -64,7 +64,7 @@
 
             <VerticalStackLayout Spacing="5">
                 <Border Stroke="#2196F3" Padding="5" StrokeShape="RoundRectangle 8">
-                    <Entry Placeholder="Comune di nascita" Text="{Binding ComuneDigitato}" Unfocused="OnComuneEntryUnfocused" ClearButtonVisibility="WhileEditing" ReturnType="Done">
+                    <Entry x:Name="comune" Placeholder="Comune di nascita" Text="{Binding ComuneDigitato}" Unfocused="OnComuneEntryUnfocused" ClearButtonVisibility="WhileEditing" ReturnType="Done">
                         <Entry.Keyboard>
                             <Keyboard x:FactoryMethod="Create">
                                 <x:Arguments>
