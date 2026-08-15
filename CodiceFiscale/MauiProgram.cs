@@ -18,6 +18,10 @@ namespace CodiceFiscale
                 {
                     //fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     //fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+
+                    //NOTA: per il caricamento di eventuali custom fonts con AOT, non usare un alias e negli stili (es. Styles.xaml) usare il nome visualizzato (nome tipo carattere) come valore per il FontFamily
+                    //Per Windows AOT è consigliabile installare direttamente i font, così facendo non serve caricarli nell'app, in alternativa verranno usati quelli predefiniti installati nel sistema
+
                     fonts.AddFont("OpenSans-Regular.ttf");
                     fonts.AddFont("OpenSans-Semibold.ttf");
                 });

@@ -79,6 +79,9 @@
                     Stroke="Gray" 
                     MaximumHeightRequest="150"
                     ZIndex="10">
+
+                    <!--NOTA: questa parte non è compatibile con AOT, quindi è stata riscritta con una ScrollView-->
+                    
                     <!--<CollectionView ItemsSource="{Binding SuggerimentiComuni}">
                         <CollectionView.ItemTemplate>
                             <DataTemplate x:DataType="models:Comune">
